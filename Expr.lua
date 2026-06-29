@@ -3,5 +3,6 @@
 --- @class Expr
 local Expr = {}
 
---- @param env table
+--- @param env Environment
+--- @return any
 function Expr:evaluate(env) end

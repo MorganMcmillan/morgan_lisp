@@ -1,13 +1,13 @@
---- @class Symbol: Expr
+--- @class Symbol: class, Expr
 --- @field name string
-local Symbol = {}
+local Symbol = require("class"):extend("Symbol")
 
 function Symbol:new(name)
-	return setmetatable({
+	return self:create({
 		name = name,
-	}, self)
+	})
 end
 
 function Symbol:evaluate(env)
-	return env[self.name]
+	return env:get(self.name)
 end

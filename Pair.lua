@@ -1,30 +1,52 @@
+--- @class Pair: class
+--- @field [1] any
+--- @field [2] any
 local Pair = require("class"):extend("Pair")
 
+--- @param first any
+--- @param second any
 function Pair:new(first, second)
 	-- Note: equivilent to `cons` in lisp
 	return self:create({ first, second })
 end
 
---- Converts a linked list into a table
---- @param list [any, any[]]
+--- Converts a linked list of pairs into an array
+--- @param list? [any, any[]]
 --- @return any[]
-local function listToTable(list)
+local function listToArray(list)
 	local out = {}
-	local i = 1
-	repeat
-		out[i] = list[1]
+	while list ~= nil do
+		out[#out + 1] = list[1]
 		list = list[2]
-	until list == nil
+	end
 	return out
 end
+
+Pair.toArray = listToArray
 
 --- Evaluate as a function call.
 function Pair:evaluate(env)
 	local fn = env:evaluate(self[1])
 	local t = type(fn)
-	assert(t == "function", "Expected first THING of s-expression to be a function, got " .. t .. ".")
-	local args = listToTable(self[2])
-	fn(unpack(args))
+
+	-- Evaluate as a builtin, meaning arguments are not evaluated
+	if t == "table" then
+		if fn.__name == "Builtin" then
+			local args = listToArray(self[2])
+			return fn(env, unpack(args))
+		elseif fn.__name ~= "Lambda" then
+			error("Expected first expression of s-expression to be a function, got " .. fn.__name .. ".")
+		end
+	elseif t ~= "function" then
+		error("Expected first expression of s-expression to be a function, got " .. t .. ".")
+	end
+
+	local args = listToArray(self[2])
+	-- Evaluate arguments
+	for i = 1, #args do
+		args[i] = env:evaluate(args[i])
+	end
+	return fn(unpack(args))
 end
 
 return Pair

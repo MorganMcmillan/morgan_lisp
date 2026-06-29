@@ -1,4 +1,4 @@
---- @class Quote: Expr
+--- @class Quote: class, Expr
 --- @field value Expr
 local Quote = require("class"):extend("Quote")
 
