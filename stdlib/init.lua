@@ -1,0 +1,16 @@
+local libs = {
+	require("stdlib.global"),
+	require("stdlib.operators"),
+	require("stdlib.pair"),
+}
+
+local env = {}
+
+for i = 1, #libs do
+	local lib = libs[i]
+	for k, v in pairs(lib) do
+		env[k] = v
+	end
+end
+
+return env

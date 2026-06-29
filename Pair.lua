@@ -22,7 +22,18 @@ local function listToArray(list)
 	return out
 end
 
+local function listFromArray(array, i, len)
+	if i > len then
+		return
+	end
+	return Pair:new(array[i], listFromArray(array, i + 1, len))
+end
+
 Pair.toArray = listToArray
+
+function Pair.fromArray(array)
+	return listFromArray(array, 0, #array - 1)
+end
 
 --- Evaluate as a function call.
 function Pair:evaluate(env)
