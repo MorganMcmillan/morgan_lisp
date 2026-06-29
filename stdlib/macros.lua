@@ -20,15 +20,9 @@ macros["define-macro"] = function(env, parameters, body)
 	macros[name.name] = lambda(env, parameters, body)
 end
 
-macros["if"] = function(_, branches)
-	local cond = branches[1]
-	local trueBranch = assert(branches[2], "`if` must contain a true branch")[1]
-	local falseBranch = nil
-	if branches[2][2] then
-		falseBranch = branches[2][2][1]
-	end
-
-	return Pair:new(Symbol:new("cond"), Pair:new(Pair:new(cond, trueBranch), Pair:new(Symbol:new("else"), falseBranch)))
+macros["if"] = function(_, cond, trueBranch, falseBranch)
+	assert(trueBranch, "`if` must contain a true branch")
+	return Pair:new(Symbol:new("cond"), Pair:new(Pair:new(cond, trueBranch), Pair:new(true, falseBranch)))
 end
 
 macros["->"] = function(_, value, fns)
