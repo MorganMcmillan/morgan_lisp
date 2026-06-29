@@ -24,7 +24,7 @@ end
 
 local function listFromArray(array, i, len)
 	if i > len then
-		return
+		return nil
 	end
 	return Pair:new(array[i], listFromArray(array, i + 1, len))
 end
@@ -45,7 +45,7 @@ function Pair:evaluate(env)
 		if fn.__name == "Builtin" then
 			local args = listToArray(self[2])
 			return fn(env, unpack(args))
-		elseif fn.__name ~= "Lambda" then
+		else
 			error("Expected first expression of s-expression to be a function, got " .. fn.__name .. ".")
 		end
 	elseif t ~= "function" then
