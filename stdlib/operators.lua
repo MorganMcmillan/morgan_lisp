@@ -78,4 +78,7 @@ return {
 			return rep(a, n)
 		end
 	end,
+	["#"] = function(a)
+		return #a
+	end,
 }

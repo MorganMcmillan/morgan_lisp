@@ -3,9 +3,9 @@
 local Symbol = require("class"):extend("Symbol")
 
 function Symbol:new(name)
-	return self:create({
+	return setmetatable({
 		name = name,
-	})
+	}, self)
 end
 
 function Symbol:evaluate(env)
