@@ -13,4 +13,7 @@ for i = 1, #libs do
 	end
 end
 
-return env
+return {
+	env = env,
+	macros = require("stdlib.macros"),
+}
