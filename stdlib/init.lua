@@ -4,8 +4,8 @@ local libs = {
 	require("stdlib.numbers"),
 	require("stdlib.pair"),
 	require("stdlib.builtins"),
+	require("stdlib.string"),
 	math,
-	string,
 }
 
 local env = {}
