@@ -40,16 +40,27 @@ function Pair:evaluate(env)
 	local fn = env:evaluate(self[1])
 	local t = type(fn)
 
+	local function ifaError(thing)
+		local firstExpr = self[1]
+		local foo
+		if type(firstExpr) == "table" and firstExpr.__name == "Symbol" then
+			foo = firstExpr.name
+		else
+			foo = "..."
+		end
+		error("Expected first expression of s-expression (" .. foo .. ") to be a function, got " .. thing .. ".", 2)
+	end
+
 	-- Evaluate as a builtin, meaning arguments are not evaluated
 	if t == "table" then
 		if fn.__name == "Builtin" then
 			local args = listToArray(self[2])
 			return fn.fn(env, unpack(args))
 		else
-			error("Expected first expression of s-expression to be a function, got " .. fn.__name .. ".")
+			ifaError(fn.__name)
 		end
 	elseif t ~= "function" then
-		error("Expected first expression of s-expression to be a function, got " .. t .. ".")
+		ifaError(t)
 	end
 
 	local args = listToArray(self[2])

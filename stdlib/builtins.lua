@@ -1,8 +1,11 @@
 local lambda = require("lambda")
 local Pair = require("Pair")
+local utils = require("utils")
 
 local listToArray = Pair.toArray
 local arrayToList = Pair.fromArray
+local isClass = utils.isClass
+local assertIsClass = utils.assertIsClass
 
 --- @class Builtin: class
 --- @field fn fun(Environment, ...)
@@ -12,21 +15,13 @@ function Builtin:new(fn)
 	return setmetatable({ fn = fn }, self)
 end
 
-local function isClass(value, t)
-	return type(value) == "table" and value.__name == t
-end
-
-local function assertIsClass(value, t, message)
-	assert(isClass(value, t), message)
-end
-
 local builtins = {
 	cond = function(env, ...)
 		local branches = { ... }
 		for i = 1, #branches do
 			local branch = branches[i]
 			if env:evaluate(branch[1]) then
-				return env:evaluate(branch[2])
+				return env:evaluate(branch[2][1])
 			end
 		end
 	end,

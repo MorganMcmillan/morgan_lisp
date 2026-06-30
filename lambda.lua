@@ -1,7 +1,6 @@
 -- Note: it may be more efficient to wrap Lambda as a function instead of a class
 
 local Environment = require("Environment")
-local pprint = require("pprint")
 
 --- Constructs a new lambda that is callable from both Lisp and Lua.
 --- @param env Environment the parent environment
@@ -12,9 +11,6 @@ local function lambda(env, parameters, body)
 
 	return function(...)
 		local args = { ... }
-		print("Calling function")
-		pprint(args)
-		pprint(parameters)
 		for i = 1, #parameters do
 			env.values[parameters[i].name] = args[i]
 		end

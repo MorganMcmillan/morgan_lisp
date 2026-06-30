@@ -22,7 +22,10 @@ end
 
 macros["if"] = function(_, cond, trueBranch, falseBranch)
 	assert(trueBranch, "`if` must contain a true branch")
-	return Pair:new(Symbol:new("cond"), Pair:new(Pair:new(cond, trueBranch), Pair:new(true, falseBranch)))
+	return Pair:new(
+		Symbol:new("cond"),
+		Pair:new(Pair:new(cond, Pair:new(trueBranch, nil)), Pair:new(Pair:new(true, Pair:new(falseBranch, nil)), nil))
+	)
 end
 
 macros["->"] = function(_, value, fns)

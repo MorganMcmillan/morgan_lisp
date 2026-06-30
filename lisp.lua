@@ -1,4 +1,3 @@
-local pprint = require("pprint")
 local parse = require("parse")
 local runtime = require("stdlib.init")
 local Environment = require("Environment")
@@ -12,8 +11,6 @@ f:close()
 local env = Environment:new(nil, runtime.env)
 
 local program = parse(contents, env, runtime.macros)
-pprint(program)
-print()
 for _, statement in ipairs(program) do
 	statement:evaluate(env)
 end

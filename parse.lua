@@ -1,5 +1,6 @@
 local Pair = require("Pair")
 local Symbol = require("Symbol")
+local isClass = require("utils").isClass
 
 local sub = string.sub
 local listFromArray = Pair.fromArray
@@ -86,13 +87,15 @@ function parseAny(i, src, env, macros)
 		return nil, i
 	elseif c == ";" then
 		i = skipUntil(i, src, newline)
-		return nil, i
+		return nil, i + 1
 	elseif c == "(" then
 		i = i + 1
 		local expr
 		expr, i = parseSExpression(i, src, env, macros)
-		if env then
-			local macro = macros[expr[1]]
+		--- @type Symbol
+		local firstExpr = expr[1]
+		if env and isClass(firstExpr, "Symbol") then
+			local macro = macros[firstExpr.name]
 			if macro then
 				return macro(env, unpack(expr, 2)), i
 			end
