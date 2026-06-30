@@ -28,11 +28,11 @@ macros["if"] = function(_, cond, trueBranch, falseBranch)
 	)
 end
 
-macros["->"] = function(_, value, fns)
-	while fns ~= nil do
-		local fn = fns[1]
+macros["->"] = function(_, value, ...)
+	local fns = { ... }
+	for i = 1, #fns do
+		local fn = fns[i]
 		value = Pair:new(fn[1], Pair:new(value, fn[2]))
-		fns = fns[2]
 	end
 	return value
 end
