@@ -1,3 +1,7 @@
+local utils = require("utils")
+
+local isClass = utils.isClass
+
 return {
 	["number?"] = function(value)
 		return type(value) == "number"
@@ -14,4 +18,7 @@ return {
 	pprint = require("pprint"),
 	["true"] = true,
 	["false"] = false,
+	["symbol?"] = function(value)
+		return isClass(value, "Symbol")
+	end,
 }

@@ -64,10 +64,11 @@ local builtins = {
 	end,
 	["do"] = function(env, ...)
 		local exprs = { ... }
-		for i = 1, #exprs - 1 do
+		local len = #exprs
+		for i = 1, len - 1 do
 			env:evaluate(exprs[i])
 		end
-		return env:evaluate(exprs[#exprs])
+		return env:evaluate(exprs[len])
 	end,
 	quote = function(_, value)
 		return value

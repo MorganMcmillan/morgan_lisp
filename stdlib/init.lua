@@ -1,8 +1,11 @@
 local libs = {
 	require("stdlib.global"),
 	require("stdlib.operators"),
+	require("stdlib.numbers"),
 	require("stdlib.pair"),
 	require("stdlib.builtins"),
+	math,
+	string,
 }
 
 local env = {}

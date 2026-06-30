@@ -81,4 +81,30 @@ return {
 	["#"] = function(a)
 		return #a
 	end,
+	["^"] = function(a, b)
+		return a ^ b
+	end,
+	-- Comparason operators
+	["="] = function(a, b)
+		return a == b
+	end,
+	["not="] = function(a, b)
+		return a ~= b
+	end,
+	["<"] = function(a, b)
+		return a < b
+	end,
+	["<="] = function(a, b)
+		return a <= b
+	end,
+	[">"] = function(a, b)
+		return a > b
+	end,
+	[">="] = function(a, b)
+		return a >= b
+	end,
+	-- Note: `and` and `or` are implemented as builtins so they can have lazy evaluation\
+	["not"] = function(a)
+		return not a
+	end,
 }
