@@ -1,6 +1,5 @@
 local lambda = require("lambda")
 local Pair = require("Pair")
-local Quote = require("Quote")
 
 local listToArray = Pair.toArray
 local arrayToList = Pair.fromArray
@@ -42,7 +41,7 @@ local builtins = {
 			value = lambda(env, params, value)
 			return env:define(name[1].name, value)
 		elseif isClass(name, "Symbol") then
-			return env:define(name.name, value)
+			return env:define(name.name, env:evaluate(value))
 		else
 			error(
 				"Expected first argument of 'define' to be either a symbol or a list of a function name and arguments."
@@ -67,6 +66,13 @@ local builtins = {
 		local lambdaBody = lambda(env, names, body)
 		local args = arrayToList(values)
 		return Pair:new(lambdaBody, args)
+	end,
+	["do"] = function(env, ...)
+		local exprs = { ... }
+		for i = 1, #exprs - 1 do
+			env:evaluate(exprs[i])
+		end
+		return env:evaluate(exprs[#exprs])
 	end,
 	quote = function(_, value)
 		return value

@@ -2,6 +2,7 @@ local libs = {
 	require("stdlib.global"),
 	require("stdlib.operators"),
 	require("stdlib.pair"),
+	require("stdlib.builtins"),
 }
 
 local env = {}

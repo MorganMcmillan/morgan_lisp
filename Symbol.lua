@@ -11,3 +11,5 @@ end
 function Symbol:evaluate(env)
 	return env:get(self.name)
 end
+
+return Symbol

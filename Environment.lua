@@ -44,3 +44,5 @@ function Environment:define(name, value)
 	assert(self.values[name] == nil, "Cannot define name '" .. name .. "' multiple times.")
 	self.values[name] = value
 end
+
+return Environment

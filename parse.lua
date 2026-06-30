@@ -18,13 +18,16 @@ end
 local whitespace = makeCharSet(" \t\r\n,")
 local newline = makeCharSet("\r\n")
 
-local sSymbolStarter = "aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZ_"
+local sSymbolStarter = "aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZ!@#$%^&*_-+=<>/"
 local symbolStarter = makeCharSet(sSymbolStarter)
-local symbol = makeCharSet(sSymbolStarter .. "1234567890-?!")
+local symbol = makeCharSet(sSymbolStarter .. "1234567890?!")
 
 local numberStarter = makeCharSet("123456789")
 local number = makeCharSet("0123456789")
 -- charSets.hexDigit = makeCharSet("0123456789aAbBcCdDeEfF")
+
+-- not dealing with full string parsing for this one
+local nonString = makeCharSet('"')
 
 local function takeWhile(i, src, charset)
 	local init = i
@@ -41,12 +44,12 @@ local function skipUntil(i, src, charset)
 	return i
 end
 
-local function parseSExpression(i, src)
+local function parseSExpression(i, src, env, macros)
 	local expressions = {}
 	while sub(src, i, i) ~= ")" do
-		expressions[#expressions + 1], i = parseAny()
+		expressions[#expressions + 1], i = parseAny(i, src, env, macros)
 	end
-	return expressions
+	return expressions, i + 1
 end
 
 local function parseSymbol(i, src)
@@ -62,24 +65,16 @@ local function parseNumber(i, src)
 end
 
 local function parseString(i, src)
-	--TODO:
+	local init = i
+	while sub(src, i, i) ~= '"' do
+		i = i + 1
+	end
+	return sub(src, init, i - 1), i + 1
 end
 
 local function parseQuote(i, src)
 	local value
-	local c = sub(src, i, i)
-	if c == "(" then
-		i = i + 1
-		value, i = parseSExpression(i, src)
-		value = listFromArray(value)
-	elseif symbolStarter[c] then
-		value, i = parseSymbol(i, src)
-	elseif numberStarter[c] then
-		value, i = parseNumber(i, src)
-	elseif c == '"' then
-		i = i + 1
-		value, i = parseString(i, src)
-	end
+	value, i = parseAny(i, src)
 	return Pair:new(Symbol:new("quote"), Pair:new(value, nil)), i
 end
 
@@ -87,20 +82,23 @@ end
 function parseAny(i, src, env, macros)
 	local c = sub(src, i, i)
 	if whitespace[c] then
-		_, i = takeWhile(src, i, whitespace)
+		_, i = takeWhile(i, src, whitespace)
 		return nil, i
 	elseif c == ";" then
-		i = skipUntil(src, i, newline)
+		i = skipUntil(i, src, newline)
 		return nil, i
 	elseif c == "(" then
 		i = i + 1
 		local expr
-		expr, i = parseSExpression(i, src)
-		local macro = macros[expr[1]]
-		if macro then
-			return macro(env, unpack(expr, 2)), i
+		expr, i = parseSExpression(i, src, env, macros)
+		if env then
+			local macro = macros[expr[1]]
+			if macro then
+				return macro(env, unpack(expr, 2)), i
+			end
 		end
-		return listFromArray(expr)
+		local l = listFromArray(expr)
+		return l, i
 	elseif symbolStarter[c] then
 		return parseSymbol(i, src)
 	elseif numberStarter[c] then
@@ -124,12 +122,11 @@ local function parse(src, env, macros)
 	local value = nil
 	local sExpressions = {}
 	while i <= len do
-		---@diagnostic disable-next-line: cast-local-type
 		value, i = parseAny(i, src, env, macros)
 		sExpressions[#sExpressions + 1] = value
 	end
 
-	return value
+	return sExpressions
 end
 
 return parse

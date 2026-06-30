@@ -235,6 +235,8 @@ return {
 			last = first
 			first = 0
 		end
+
+		step = step or 0
 		if step < 0 then
 			return rangeReverse(first, last, step)
 		else

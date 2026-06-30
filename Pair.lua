@@ -32,7 +32,7 @@ end
 Pair.toArray = listToArray
 
 function Pair.fromArray(array)
-	return listFromArray(array, 0, #array - 1)
+	return listFromArray(array, 1, #array)
 end
 
 --- Evaluate as a function call.
@@ -44,7 +44,7 @@ function Pair:evaluate(env)
 	if t == "table" then
 		if fn.__name == "Builtin" then
 			local args = listToArray(self[2])
-			return fn(env, unpack(args))
+			return fn.fn(env, unpack(args))
 		else
 			error("Expected first expression of s-expression to be a function, got " .. fn.__name .. ".")
 		end
