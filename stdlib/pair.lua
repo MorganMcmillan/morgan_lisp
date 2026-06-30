@@ -28,15 +28,15 @@ local function range(i, last, step)
 	if i > last then
 		return nil
 	else
-		return Pair:new(i, range(i + step, last))
 	end
+	return Pair:new(i, range(i + step, last, step))
 end
 
 local function rangeReverse(i, last, step)
 	if i < last then
 		return nil
 	else
-		return Pair:new(i, range(i + step, last))
+		return Pair:new(i, range(i + step, last, step))
 	end
 end
 
@@ -236,7 +236,7 @@ return {
 			first = 0
 		end
 
-		step = step or 0
+		step = step or 1
 		if step < 0 then
 			return rangeReverse(first, last, step)
 		else

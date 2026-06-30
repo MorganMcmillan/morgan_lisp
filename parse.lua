@@ -23,7 +23,7 @@ local sSymbolStarter = "aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZ!@#$
 local symbolStarter = makeCharSet(sSymbolStarter)
 local symbol = makeCharSet(sSymbolStarter .. "1234567890?!")
 
-local numberStarter = makeCharSet("123456789")
+local numberStarter = makeCharSet("0123456789")
 local number = makeCharSet("0123456789")
 -- charSets.hexDigit = makeCharSet("0123456789aAbBcCdDeEfF")
 

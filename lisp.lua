@@ -1,4 +1,3 @@
-local pprint = require("pprint")
 local parse = require("parse")
 local runtime = require("stdlib.init")
 local Environment = require("Environment")
@@ -22,9 +21,17 @@ else
 	print("Type .q to exit.")
 	local input = io.read()
 	while input ~= ".q" do
-		local statement = parse(input, runtimeEnv, runtime.macros)
-		local result = statement[1]:evaluate(runtimeEnv)
-		pprint(result)
+		local ok, statement = pcall(parse, input, runtimeEnv, runtime.macros)
+		if ok then
+			local ok, result = pcall(runtimeEnv.evaluate, runtimeEnv, statement[1])
+			if ok then
+				print(result)
+			else
+				print("Runtime error:", result)
+			end
+		else
+			print("Parse error:", statement)
+		end
 
 		input = io.read()
 	end

@@ -71,4 +71,14 @@ function Pair:evaluate(env)
 	return fn(unpack(args))
 end
 
+local concat = table.concat
+
+function Pair:__tostring()
+	local array = listToArray(self)
+	for i = 1, #array do
+		array[i] = tostring(array[i])
+	end
+	return "(" .. concat(array, " ") .. ")"
+end
+
 return Pair
