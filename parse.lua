@@ -110,6 +110,9 @@ function parseAny(i, src, env, macros)
 		i = i + 1
 		return parseQuote(i, src)
 	end
+	if c == "" then
+		c = "EOF"
+	end
 	error("Unrecognized character: '" .. c .. "'.")
 end
 

@@ -11,12 +11,9 @@ f:close()
 
 local env = Environment:new(nil, runtime.env)
 
-print(env:get("define"))
-
 local program = parse(contents, env, runtime.macros)
 pprint(program)
+print()
 for _, statement in ipairs(program) do
-	pprint(statement:evaluate(env))
+	statement:evaluate(env)
 end
-
-print(env:get("foo"))

@@ -11,4 +11,7 @@ return {
 	["nil?"] = function(value)
 		return value == nil
 	end,
+	pprint = require("pprint"),
+	["true"] = true,
+	["false"] = false,
 }
