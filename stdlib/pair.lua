@@ -265,7 +265,7 @@ return {
 		return len(pair, 0)
 	end,
 	reverse = function(pair)
-		return reverse(pair, Pair:new())
+		return reverse(pair, nil)
 	end,
 	append = append,
 	["pair?"] = function(value)
