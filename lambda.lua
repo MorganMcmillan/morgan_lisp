@@ -3,13 +3,13 @@
 local Environment = require("Environment")
 
 --- Constructs a new lambda that is callable from both Lisp and Lua.
---- @param env Environment the parent environment
+--- @param env Environment the enclosing environment
 --- @param parameters Symbol[] the argument names
 --- @param body Pair
+--- @return fun(...): any
 local function lambda(env, parameters, body)
-	env = Environment:new(env)
-
 	return function(...)
+		env = Environment:new(env)
 		local args = { ... }
 		for i = 1, #parameters do
 			env.values[parameters[i].name] = args[i]

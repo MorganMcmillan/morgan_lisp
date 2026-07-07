@@ -73,6 +73,22 @@ local builtins = {
 	quote = function(_, value)
 		return value
 	end,
+	["and"] = function(...)
+		local args = { ... }
+		local result = true
+		for i = 1, #args do
+			result = result and args[i]
+		end
+		return result
+	end,
+	["or"] = function(...)
+		local args = { ... }
+		local result = false
+		for i = 1, #args do
+			result = result or args[i]
+		end
+		return result
+	end,
 }
 
 for name, builtin in pairs(builtins) do
