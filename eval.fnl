@@ -12,7 +12,7 @@
                          (assert (= t :function) (.. "Expected s-expression to be called with a function. Got " t "."))
                          (if (class? first :builtin)
                              (first (unpack expr 2))
-                             (first (eval-args))))
+                             (first (unpack (eval-args)))))
            :symbol (. env expr.name)
            _ expr))
       expr))
