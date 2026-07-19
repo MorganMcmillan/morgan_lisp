@@ -1,5 +1,6 @@
 (fn repr [value indent]
     (fn get-indent [] (string.rep "  " indent))
+    
     (if (= (type value) :table)
         (let [out ["{\n"]]
           (set-forcibly! indent (+ indent 1))
